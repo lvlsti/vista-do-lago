@@ -5,3 +5,9 @@
 # mostra o que a floresta der na noite (jacare, macaco, preguica, coruja,
 # cobra) e prometer jacare criava expectativa que nem sempre se cumpre.
 /activities/caiman-spotting /activities/night-spotting 301
+
+# 11/12/2026: link curto da bio do Instagram para o WhatsApp da pousada.
+# 302 de proposito: da para trocar numero/mensagem sem cache preso no navegador.
+# Para mudar o destino, edite as duas linhas abaixo (mesma URL) e rode o deploy.
+/book https://wa.me/5592984545630?text=Hi!%20I%20found%20Vista%20do%20Lago%20on%20Instagram%20and%20I%27d%20like%20to%20check%20availability.%0ADates%3A%20%0AGuests%3A%20 302
+/book/ https://wa.me/5592984545630?text=Hi!%20I%20found%20Vista%20do%20Lago%20on%20Instagram%20and%20I%27d%20like%20to%20check%20availability.%0ADates%3A%20%0AGuests%3A%20 302
