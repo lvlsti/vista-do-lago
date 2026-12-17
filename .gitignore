@@ -1,7 +1,6 @@
 # Dependencies / build noise
 node_modules/
 .wrangler/
-wrangler.jsonc
 wrangler.toml
 
 # Never deploy these (source/originals, not used by the live site)

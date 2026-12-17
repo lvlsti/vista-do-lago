@@ -1,1 +1,7 @@
-.git 
+.git
+# Fora do que vai ao ar (antes /wrangler.jsonc aparecia no site)
+worker.js
+wrangler.jsonc
+.wrangler
+node_modules
+.github
