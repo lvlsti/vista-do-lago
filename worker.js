@@ -17,7 +17,10 @@ async function visitas(request, env, caminho) {
     if (request.method !== 'GET' && request.method !== 'HEAD') return new Response(null, { status: 405 });
     const r = await fetch(origem + '/script.js', { cf: { cacheTtl: 3600, cacheEverything: true } });
     if (!r.ok) return new Response('', { status: 502 });
-    return new Response(request.method === 'HEAD' ? null : r.body, {
+    // a medição de cliques vai no mesmo arquivo; se ela faltar, a contagem de visitas segue igual
+    const c = await env.ASSETS.fetch(new URL('/assets/visitas-cliques.js', request.url));
+    const js = (await r.text()) + (c.ok ? '\n;' + (await c.text()) : '');
+    return new Response(request.method === 'HEAD' ? null : js, {
       headers: { 'content-type': 'application/javascript; charset=utf-8', 'cache-control': 'public, max-age=3600' },
     });
   }
