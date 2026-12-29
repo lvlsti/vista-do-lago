@@ -24,7 +24,7 @@ window.TOUR = {
     "passarela": { f: 24, y: -55, n: { pt: "Passarela", en: "Walkway", es: "Pasarela" }, links: [["recepcao",118,-8],["caminho",-62,-8]] },
 
     "amor": { f: 44, y: -26, p: -32, v: 1, b: 2, n: { pt: "Bangalô Amor", en: "Amor bungalow", es: "Bungaló Amor" }, links: [["varanda",88,-6]] },
-    "caminho": { f: 25, y: -130, n: { pt: "Caminho dos bangalôs", en: "Path to the bungalows", es: "Camino a los bungalós" }, links: [["passarela",90,-8],["vitoria-varanda",150,-9,-93,-7],["passarela-fe",-93,-8]] },
+    "caminho": { f: 25, y: -130, n: { pt: "Caminho dos bangalôs", en: "Path to the bungalows", es: "Camino a los bungalós" }, links: [["passarela",90,-8],["vitoria-varanda",-176,-7,-93,-7],["passarela-fe",-93,-8]] },
     "vitoria-varanda": { f: 26, y: 50, n: { pt: "Varanda do Vitória", en: "Vitória porch", es: "Porche del Vitória" }, links: [["vitoria",38,-6,-115,-9],["caminho",-115,-10,52,0]] },
     "vitoria": { f: 27, y: -112, p: -18, b: 1, n: { pt: "Bangalô Vitória", en: "Vitória bungalow", es: "Bungaló Vitória" }, links: [["vitoria-varanda",-6,-6,-134,-23]] },
     "passarela-fe": { f: 28, y: 60, n: { pt: "Em frente ao Fé", en: "Outside Fé", es: "Frente al Fé" }, links: [["caminho",-14,-8,157,-4],["fe",79,-4,157,-2],["passarela-sonho",157,-2,-12,-1]] },
