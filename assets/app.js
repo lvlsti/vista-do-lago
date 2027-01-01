@@ -93,7 +93,7 @@
       });
     });
     // active states on switchers
-    document.querySelectorAll("[data-lang]").forEach(b=>{
+    document.querySelectorAll("button[data-lang]").forEach(b=>{
       b.classList.toggle("active", b.getAttribute("data-lang")===l);
     });
     startRotator();
@@ -119,7 +119,7 @@
     }, 2800);
   }
 
-  document.querySelectorAll("[data-lang]").forEach(btn=>{
+  document.querySelectorAll("button[data-lang]").forEach(btn=>{
     btn.addEventListener("click", ()=>applyLang(btn.getAttribute("data-lang")));
   });
 
