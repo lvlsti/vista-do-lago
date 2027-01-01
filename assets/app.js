@@ -66,9 +66,16 @@
   })();
 
   /* ---------- i18n ---------- */
-  // International-first: English is the default. We honor a stored choice,
-  // but do NOT auto-switch from the browser locale on first visit.
+  // International-first: English is the default, except in Brazil (device time zone), which opens in
+  // Portuguese. Older visits stored "en" without the guest choosing it, so in Brazil a stored "en" becomes
+  // "pt" once (vdl_br marks it); after that the EN/ES/PT buttons win. ?lang= always wins. Same rule in tour360/tour.js.
   let lang = localStorage.getItem("vdl_lang") || "en";
+  try {
+    if(!localStorage.getItem("vdl_br") && /^(America\/(Sao_Paulo|Manaus|Bahia|Fortaleza|Recife|Belem|Maceio|Araguaina|Cuiaba|Campo_Grande|Porto_Velho|Boa_Vista|Rio_Branco|Porto_Acre|Santarem|Eirunepe|Noronha)|Brazil\/.+)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone)){
+      localStorage.setItem("vdl_br", "1");
+      if(lang === "en" && !/[?&]lang=(en|es|pt)\b/i.test(location.search)) lang = "pt";
+    }
+  } catch(e){}
   if(!["en","es","pt"].includes(lang)) lang = "en";
   let rotTimer = null, rotIdx = 0;
 

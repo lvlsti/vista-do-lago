@@ -5,6 +5,13 @@
   var store = { get: function () { try { return localStorage.getItem("vdl_lang"); } catch (e) {} }, set: function (v) { try { localStorage.setItem("vdl_lang", v); } catch (e) {} } };
   var q = (location.search.match(/[?&]lang=(en|es|pt)\b/) || [])[1];
   var lang = q || store.get(); if (!T.text[lang]) lang = "en";
+  // no Brasil (fuso do aparelho) abre em português; mesma regra do assets/app.js
+  try {
+    if (!localStorage.getItem("vdl_br") && /^(America\/(Sao_Paulo|Manaus|Bahia|Fortaleza|Recife|Belem|Maceio|Araguaina|Cuiaba|Campo_Grande|Porto_Velho|Boa_Vista|Rio_Branco|Porto_Acre|Santarem|Eirunepe|Noronha)|Brazil\/.+)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone)) {
+      localStorage.setItem("vdl_br", "1");
+      if (lang === "en" && !q) lang = "pt";
+    }
+  } catch (e) {}
   var cur = null, viewer = null, group = null;
   var pad = function (n) { return (n < 10 ? "0" : "") + n; };
   var groupOf = function (id) { return T.groups.filter(function (g) { return g.scenes.indexOf(id) >= 0; })[0]; };
